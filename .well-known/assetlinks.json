@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brainstone.games.snakesever",
+      "sha256_cert_fingerprints": [
+        "DE:5B:D7:BE:7F:F4:49:B1:1F:E9:E7:54:84:E8:2E:EC:E3:F5:46:42:5F:FE:E6:54:7E:50:D0:D4:6F:68:4C:D7",
+        "26:34:0C:5E:E5:F8:B8:A4:1A:FE:A7:F1:EC:5C:80:54:A2:6D:B7:D6:43:5F:3F:97:C1:57:3B:D9:18:97:A4:DD",
+        "94:28:9B:92:C3:5A:10:2A:88:BA:B2:EF:C7:D8:08:A8:56:5F:09:2D:B8:49:9F:A3:6A:F9:82:7E:EB:82:B9:32"
+      ]
+    }
+  }
+]

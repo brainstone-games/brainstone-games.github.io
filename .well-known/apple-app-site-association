@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "D9NN5P7WNC.com.brainstone.games.snakesever",
+        "paths": ["/snake/join*"],
+        "appIDs": ["D9NN5P7WNC.com.brainstone.games.snakesever"],
+        "components": [{ "/": "/snake/join*" }]
+      }
+    ]
+  }
+}

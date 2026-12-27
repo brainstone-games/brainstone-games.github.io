@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Castle Snake 초대 | Invite</title>
+<meta name="description" content="Castle Snake에서 함께 놀아요. Come and play Castle Snake with me.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbe9c6">
+<meta property="og:title" content="Castle Snake 초대장">
+<meta property="og:description" content="링크를 누르면 앱이 열려요. Tap to open the app.">
+<meta property="og:image" content="https://brainstone-games.github.io/snake/join/icon.jpg">
+<link rel="icon" href="/snake/join/icon.jpg">
+<style>
+:root{color-scheme:light;--ink:#33231c;--soft:#6b5548;--green:#2f7d32;--card:#fffaf0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:#fbe9c6;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+main{width:100%;max-width:420px;text-align:center}
+.lang{display:flex;justify-content:flex-end;margin-bottom:4px}
+.lang button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+img{width:96px;height:96px;border:3px solid var(--ink);border-radius:24px}
+.name{margin:8px 0 0;font-weight:700;color:var(--soft)}
+h1,.hint{text-wrap:balance}
+h1{margin:4px 0 20px;font-size:1.6rem;line-height:1.3}
+.code{padding:16px;border:3px solid var(--ink);border-radius:20px;background:var(--card)}
+.code p{margin:0;color:var(--soft);font-weight:600}
+output{display:block;margin:4px 0 12px;font:800 clamp(2rem,11vw,2.9rem)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.b.go{margin-top:16px;background:var(--green);color:#fff;font-size:1.15rem}
+.b:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #6a3fb5;outline-offset:3px}
+h2{margin:28px 0 10px;font-size:1.05rem}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{margin:12px 0 0;color:var(--soft)}
+@media(max-width:339px){.stores{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button type="button" id="lang" lang="en">English</button></div>
+  <img src="/snake/join/icon.jpg" width="96" height="96" alt="">
+  <p class="name">Castle Snake</p>
+  <h1 id="title">Castle Snake 초대장</h1>
+  <div class="code" id="box" hidden>
+    <p id="label"></p>
+    <output id="code"></output>
+    <button type="button" class="b" id="copy"></button>
+  </div>
+  <a class="b go" id="open" href="snakesever://join" hidden></a>
+  <h2 id="get">앱이 없다면 먼저 설치하세요 / Get the app</h2>
+  <div class="stores">
+    <a class="b" id="play" href="https://play.google.com/store/apps/details?id=com.brainstone.games.snakesever">Google Play</a>
+    <a class="b" id="ios" href="https://apps.apple.com/app/id6846708365">App Store</a>
+  </div>
+  <p class="hint" id="hint"></p>
+</main>
+<script>
+(function () {
+  var TEXT = {
+    ko: { friend: '친구가 되고 싶대요!', party: '파티에 초대받았어요!', none: 'Castle Snake에서 함께 놀아요',
+      friendCode: '친구 코드', partyCode: '파티 코드', copy: '코드 복사', copied: '복사했어요', failed: '코드를 길게 눌러 복사하세요',
+      open: '앱에서 열기', get: '앱이 없다면 먼저 설치하세요', hint: '설치한 뒤 이 링크를 다시 누르면 초대가 열려요.',
+      bad: '초대 코드를 읽지 못했어요. 친구에게 링크를 다시 받아 주세요.', other: 'English', otherLang: 'en' },
+    en: { friend: 'You have a friend invite!', party: 'You are invited to a party!', none: 'Come and play Castle Snake',
+      friendCode: 'Friend code', partyCode: 'Party code', copy: 'Copy code', copied: 'Copied', failed: 'Press and hold the code to copy it',
+      open: 'Open in the app', get: "Don't have the app? Install it first", hint: 'After installing, tap this link again to open the invite.',
+      bad: "We couldn't read the invite code. Ask your friend to send the link again.", other: '한국어', otherLang: 'ko' }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var kind = null, code = '';
+  // 앱(InviteLinkParser)처럼 공백과 소문자를 정리한다. 코드가 진짜인지는 앱과 서버가 확인한다.
+  try {
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      key = key.toLowerCase();
+      if (kind || (key !== 'friend' && key !== 'party')) return;
+      var c = value.replace(/[\s\u200b-\u200f\u2060\ufeff]/g, '').toUpperCase();
+      if (/^[A-Z0-9]{4,16}$/.test(c)) { kind = key; code = c; }
+    });
+  } catch (e) { }
+  var hasQuery = /[?&](friend|party)=/i.test(location.search);
+  var lang = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+  var link = kind ? 'snakesever://join?' + kind + '=' + code : '';
+  var timer = 0;
+
+  function show() {
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    $('title').textContent = kind ? t[kind] : t.none;
+    $('label').textContent = kind ? t[kind + 'Code'] : '';
+    $('code').textContent = code;
+    $('copy').textContent = t.copy;
+    $('open').textContent = t.open;
+    $('get').textContent = t.get;
+    $('hint').textContent = kind ? t.hint : hasQuery ? t.bad : '';
+    $('lang').textContent = t.other;
+    $('lang').lang = t.otherLang;
+    $('box').hidden = $('open').hidden = !kind;
+    if (kind) $('open').href = link;
+  }
+  function copied(ok) {
+    clearTimeout(timer);
+    $('copy').textContent = ok ? TEXT[lang].copied : TEXT[lang].failed;
+    timer = setTimeout(function () { $('copy').textContent = TEXT[lang].copy; }, 2000);
+  }
+  function oldCopy() {
+    var range = document.createRange(), s = getSelection();
+    range.selectNodeContents($('code')); s.removeAllRanges(); s.addRange(range);
+    try { return document.execCommand('copy'); } catch (e) { return false; }
+  }
+  $('lang').onclick = function () { lang = lang === 'ko' ? 'en' : 'ko'; show(); };
+  $('copy').onclick = function () {
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(code).then(function () { copied(true); }, function () { copied(oldCopy()); });
+    else copied(oldCopy());
+  };
+  $('copy').setAttribute('aria-live', 'polite');
+
+  var ua = navigator.userAgent;
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (apple) $('play').hidden = true;
+  if (android) $('ios').hidden = true;
+  if (apple || android) document.querySelector('.stores').style.gridTemplateColumns = '1fr';
+  show();
+
+  // 폰에서만, 같은 초대마다 한 번만 앱을 연다. 스토어에서 돌아왔을 때 또 열지 않는다.
+  if (kind && (apple || android)) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('opened') === link; sessionStorage.setItem('opened', link); } catch (e) { }
+    if (!seen) setTimeout(function () { location.href = link; }, 300);
+  }
+})();
+</script>
+</body>
+</html>
