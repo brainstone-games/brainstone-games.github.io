@@ -23,5 +23,18 @@
         "D6:06:9F:4F:CF:42:07:CE:08:93:01:03:D2:12:EF:13:98:BD:EC:78:7C:69:E2:81:0D:81:6F:01:3C:81:DB:7C"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brainstone.games.legionbr",
+      "sha256_cert_fingerprints": [
+        "10:61:D0:18:89:DA:3F:A0:6D:EF:0C:06:90:DD:FA:93:3D:2E:3B:36:40:14:00:AA:93:CA:28:74:3A:A8:E1:90",
+        "F5:26:11:D4:70:34:4B:02:EF:A5:EC:6D:7E:B2:9A:03:0F:FE:5B:B0:B4:7F:4D:F5:24:DE:C6:A9:87:E2:E2:29",
+        "2B:AE:1C:82:9F:A4:93:AD:B0:FE:69:3F:BF:D1:3E:1E:E2:44:8E:85:2A:FF:D4:8E:E9:93:49:5F:F9:AA:AC:9D",
+        "EC:E9:3F:AE:63:43:C5:7C:C3:AF:4B:E3:40:64:C1:9A:B7:2B:5A:92:92:E8:31:E2:38:CB:11:50:3C:EE:96:5D"
+      ]
+    }
   }
 ]

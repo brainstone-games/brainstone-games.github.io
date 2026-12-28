@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>레기온 로얄 초대 | Legion Royale Invite</title>
+<meta name="description" content="레기온 로얄에서 한 판 해요. Join my battle in Legion Royale.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10241c">
+<meta property="og:title" content="레기온 로얄 대전 초대 | Legion Royale">
+<meta property="og:description" content="링크를 누르면 친구 방으로 들어가요. Tap to join the battle.">
+<meta property="og:image" content="https://brainstone-games.github.io/legion-battle-royale/join/icon.jpg">
+<link rel="icon" href="/legion-battle-royale/join/icon.jpg">
+<style>
+:root{color-scheme:dark;--bg:#10241c;--card:#1b382c;--line:#3f6d58;--ink:#f6faf5;--soft:#bdd3c7;--gold:#ffc83d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans SC",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+:lang(ja),:lang(zh){word-break:normal}
+main{width:100%;max-width:420px;text-align:center}
+.lang{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.lang button{min-height:44px;padding:0 11px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:inherit;font-size:.95rem;cursor:pointer}
+.lang button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);font-weight:700}
+img{display:block;width:104px;height:104px;margin:0 auto;border-radius:24px}
+.name{margin:10px 0 0;font-weight:700;color:var(--gold)}
+h1,.hint{text-wrap:balance}
+h1{margin:4px 0 20px;font-size:1.55rem;line-height:1.3}
+.code{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.code p{margin:0;color:var(--soft);font-weight:600}
+output{display:block;margin:2px 0 12px;font:800 clamp(2.2rem,12vw,3.1rem)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin-right:-.08em;user-select:all;-webkit-user-select:all}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.b.go{margin-top:16px;min-height:60px;border:0;background:var(--gold);color:#1b1503;font-size:1.2rem}
+.b:active{transform:translateY(2px)}
+.b.off{flex-direction:column;line-height:1.25;border-style:dashed;color:var(--soft);cursor:default;transform:none}
+.b.off small{font-weight:500}
+:focus-visible{outline:3px solid #9fe0bf;outline-offset:3px}
+h2{margin:28px 0 10px;font-size:1.02rem}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{margin:14px 0 0;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);padding:12px 20px;border-radius:14px;background:var(--ink);color:#10241c;font-weight:700;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;pointer-events:none}
+#toast.on{opacity:1;visibility:visible}
+@media(max-width:339px){.stores{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang" id="langs" role="group" aria-label="Language">
+    <button type="button" data-l="ko" lang="ko">한국어</button>
+    <button type="button" data-l="en" lang="en">English</button>
+    <button type="button" data-l="ja" lang="ja">日本語</button>
+    <button type="button" data-l="zh" lang="zh-Hans">简体中文</button>
+  </div>
+  <img src="/legion-battle-royale/join/icon.jpg" width="104" height="104" alt="">
+  <p class="name" id="name">레기온 로얄 · Legion Royale</p>
+  <h1 id="title">레기온 로얄 대전 초대</h1>
+  <div class="code" id="box" hidden>
+    <p id="label"></p>
+    <output id="code"></output>
+    <button type="button" class="b" id="copy"></button>
+  </div>
+  <a class="b go" id="open" href="legionroyale://join" hidden></a>
+  <p class="hint" id="hint" role="status"></p>
+  <h2 id="get">앱이 없다면 먼저 설치하세요 / Get the app</h2>
+  <div class="stores">
+    <a class="b" id="play" href="https://play.google.com/store/apps/details?id=com.brainstone.games.legionbr">Google Play</a>
+    <span class="b off" id="ios">App Store<small id="soon">준비 중 / Coming soon</small></span>
+  </div>
+  <p class="hint" id="note"></p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var TEXT = {
+    ko: { html: 'ko', name: '레기온 로얄', title: '친구가 대전에 초대했어요!', none: '레기온 로얄에서 한 판 해요', label: '초대 코드',
+      copy: '코드 복사', copied: '복사했어요', failed: '코드를 길게 눌러 복사하세요', open: '앱에서 열기',
+      get: '앱이 없다면 먼저 설치하세요', again: '설치한 뒤 이 링크를 다시 누르면 친구 방으로 들어가요.', soon: '준비 중',
+      desktop: '게임이 설치된 폰에서 이 링크를 열어 주세요.', missing: '앱이 열리지 않았어요. 설치했는지 확인하거나, 게임의 [대전]에서 코드를 입력하세요.',
+      bad: '초대 코드를 읽지 못했어요. 친구에게 링크를 다시 받아 주세요.' },
+    en: { html: 'en', name: 'Legion Royale', title: 'Your friend invited you to battle!', none: "Let's battle in Legion Royale", label: 'Invite code',
+      copy: 'Copy code', copied: 'Copied', failed: 'Press and hold the code to copy it', open: 'Open in the app',
+      get: "Don't have the app? Install it first", again: "After installing, tap this link again to join your friend's room.", soon: 'Coming soon',
+      desktop: 'Open this link on a phone that has the game installed.', missing: "The app didn't open. Check that it is installed, or enter the code under Versus in the game.",
+      bad: "We couldn't read the invite code. Ask your friend to send the link again." },
+    ja: { html: 'ja', name: 'Legion Royale', title: 'フレンドから対戦の招待が届きました！', none: 'Legion Royaleで対戦しよう', label: '招待コード',
+      copy: 'コードをコピー', copied: 'コピーしました', failed: 'コードを長押ししてコピーしてください', open: 'アプリで開く',
+      get: 'アプリがない場合は先にインストール', again: 'インストール後にこのリンクをもう一度タップすると、フレンドの部屋に入れます。', soon: '準備中',
+      desktop: 'ゲームをインストールしたスマホでこのリンクを開いてください。', missing: 'アプリが開きませんでした。インストール済みか確認するか、ゲームの対戦画面でコードを入力してください。',
+      bad: '招待コードを読み取れませんでした。フレンドにリンクをもう一度送ってもらってください。' },
+    zh: { html: 'zh-Hans', name: 'Legion Royale', title: '好友邀请你来对战！', none: '来 Legion Royale 一决高下', label: '邀请码',
+      copy: '复制邀请码', copied: '已复制', failed: '请长按邀请码进行复制', open: '在应用中打开',
+      get: '还没有应用？请先安装', again: '安装后再次点击此链接，即可进入好友的房间。', soon: '即将推出',
+      desktop: '请在已安装游戏的手机上打开此链接。', missing: '应用没有打开。请确认已安装，或在游戏的对战页面输入邀请码。',
+      bad: '无法读取邀请码。请让好友重新发送链接。' }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var KEYS = /^(code|room|party)$/i, code = '', asked = false, missing = false;
+  // 공백, 하이픈, 보이지 않는 글자, 전각 글자를 정리한다. 진짜 있는 방인지는 앱과 서버가 확인한다.
+  try {
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (key === 'noapp') missing = true;
+      if (!KEYS.test(key)) return;
+      asked = true;
+      var c = value.normalize('NFKC').replace(/[\s\-\u200b-\u200f\u2060\ufeff]/g, '').toUpperCase();
+      if (!code && /^[A-Z0-9]{6}$/.test(c)) code = c;
+    });
+  } catch (e) { }
+
+  var ua = navigator.userAgent;
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+
+  // 안드로이드는 앱이 없으면 코드가 남아 있는 이 페이지로 돌아온다.
+  if (code) $('open').href = android
+    ? 'intent://join?code=' + code + '#Intent;scheme=legionroyale;package=com.brainstone.games.legionbr;S.browser_fallback_url='
+      + encodeURIComponent(location.origin + location.pathname + '?code=' + code + '&noapp=1') + ';end'
+    : 'legionroyale://join?code=' + code;
+
+  var lang = 'en', wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < wanted.length; i++) {
+    var short = wanted[i].slice(0, 2).toLowerCase();
+    if (TEXT.hasOwnProperty(short)) { lang = short; break; }
+  }
+
+  function show() {
+    var t = TEXT[lang];
+    document.documentElement.lang = t.html;
+    document.title = t.name + ' | ' + t.label;
+    $('name').textContent = t.name;
+    $('title').textContent = code ? t.title : t.none;
+    $('label').textContent = t.label;
+    $('code').textContent = code;
+    $('copy').textContent = t.copy;
+    $('open').textContent = t.open;
+    $('get').textContent = t.get;
+    $('soon').textContent = t.soon;
+    $('note').textContent = code ? t.again : '';
+    $('hint').textContent = code ? (missing ? t.missing : apple || android ? '' : t.desktop) : asked ? t.bad : '';
+    $('box').hidden = $('open').hidden = !code;
+    $('hint').hidden = !$('hint').textContent;
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lang); });
+  }
+  var timer = 0;
+  function toast(ok) {
+    clearTimeout(timer);
+    $('toast').textContent = ok ? TEXT[lang].copied : TEXT[lang].failed;
+    $('toast').className = 'on';
+    timer = setTimeout(function () { $('toast').className = ''; }, 2000);
+  }
+  function oldCopy() {
+    var range = document.createRange(), s = getSelection();
+    range.selectNodeContents($('code')); s.removeAllRanges(); s.addRange(range);
+    try { return document.execCommand('copy'); } catch (e) { return false; }
+  }
+  $('langs').onclick = function (e) { var l = e.target.getAttribute('data-l'); if (l) { lang = l; show(); } };
+  $('copy').onclick = function () {
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(code).then(function () { toast(true); }, function () { toast(oldCopy()); });
+    else toast(oldCopy());
+  };
+  show();
+})();
+</script>
+</body>
+</html>
