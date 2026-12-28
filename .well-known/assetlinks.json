@@ -10,5 +10,18 @@
         "94:28:9B:92:C3:5A:10:2A:88:BA:B2:EF:C7:D8:08:A8:56:5F:09:2D:B8:49:9F:A3:6A:F9:82:7E:EB:82:B9:32"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brainstone.games.fangandfort",
+      "sha256_cert_fingerprints": [
+        "B0:FD:EE:78:F7:63:E8:3A:4E:A3:9C:5B:79:92:03:7E:38:A4:84:50:0D:2C:43:B6:A4:26:25:61:77:BE:79:A4",
+        "2E:CE:E1:C7:B3:D3:24:99:6D:CC:60:96:29:EF:EA:B1:4A:A3:2C:A5:16:99:7D:AA:BC:74:78:DA:5E:D9:F6:A4",
+        "47:08:BF:83:6F:98:A4:68:07:BF:AB:79:99:A8:B1:59:AB:41:CA:2F:27:71:04:B7:59:F9:A4:FA:9E:19:90:A1",
+        "D6:06:9F:4F:CF:42:07:CE:08:93:01:03:D2:12:EF:13:98:BD:EC:78:7C:69:E2:81:0D:81:6F:01:3C:81:DB:7C"
+      ]
+    }
   }
 ]
